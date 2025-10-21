@@ -1,0 +1,38 @@
+﻿@model WebApplication13.Models.ProductModel
+
+@{
+    ViewBag.Title = "Eliminar Producto";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<h3>¿Está seguro de que desea eliminar este producto?</h3>
+<div>
+    <h4>Producto #@Model.Id</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Description)</dt>
+        <dd>@Html.DisplayFor(model => model.Description)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd>@Html.DisplayFor(model => model.Price)</dd>                                                 
+
+        <dt>@Html.DisplayNameFor(model => model.Category)</dt>
+        <dd>@Html.DisplayFor(model => model.Category)</dd>
+
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Products", new { id = Model.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            @Html.ActionLink("Cancelar y Volver a la Lista", "Index")
+        </div>
+    }
+</div>
